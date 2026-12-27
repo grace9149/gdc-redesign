@@ -102,10 +102,10 @@ function loadLeaflet() {
     if (typeof L !== 'undefined') return resolve();
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/vendor/leaflet/leaflet.css';
+    css.href = '/vendor/leaflet/leaflet.css?v=20261226';
     document.head.appendChild(css);
     const s = document.createElement('script');
-    s.src = '/vendor/leaflet/leaflet.js';
+    s.src = '/vendor/leaflet/leaflet.js?v=20261226';
     s.onload = resolve;
     s.onerror = reject;
     document.head.appendChild(s);
