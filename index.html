@@ -5,9 +5,19 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" href="/img/gdc-logo-512.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Remote Bookkeeping &amp; Back-Office Services for Small Businesses | Grace Dougan Consulting</title>
-  <meta name="description" content="Remote bookkeeping, QuickBooks setup, and back-office support for small businesses nationwide — based in Novato, CA and serving clients in 13 states. Book a free consultation with Grace Dougan Consulting." />
+  <title>Bookkeeping &amp; Back-Office Support, Novato CA | Grace Dougan</title>
+  <meta name="description" content="Remote bookkeeping, QuickBooks migrations and fractional CFO support for small businesses. Based in Novato, CA, serving Marin and clients nationwide." />
   <link rel="canonical" href="https://www.gracedouganconsulting.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Grace Dougan Consulting" />
+  <meta property="og:title" content="Bookkeeping &amp; Back-Office Support, Novato CA | Grace Dougan" />
+  <meta property="og:description" content="Remote bookkeeping, QuickBooks migrations and fractional CFO support for small businesses. Based in Novato, CA, serving Marin and clients nationwide." />
+  <meta property="og:url" content="https://www.gracedouganconsulting.com/" />
+  <meta property="og:image" content="https://www.gracedouganconsulting.com/img/hero-consulting.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bookkeeping &amp; Back-Office Support, Novato CA | Grace Dougan" />
+  <meta name="twitter:description" content="Remote bookkeeping, QuickBooks migrations and fractional CFO support for small businesses. Based in Novato, CA, serving Marin and clients nationwide." />
+  <meta name="twitter:image" content="https://www.gracedouganconsulting.com/img/hero-consulting.jpg" />
   <link rel="preload" href="/fonts/montserrat-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/cormorant-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="/img/hero-consulting-1280.webp" imagesrcset="/img/hero-consulting-800.webp 800w, /img/hero-consulting-1280.webp 1280w, /img/hero-consulting-1920.webp 1920w" imagesizes="(max-width: 900px) 100vw, 52vw" fetchpriority="high" />
@@ -16,35 +26,84 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Grace Dougan Consulting",
-    "url": "https://www.gracedouganconsulting.com/",
-    "logo": "https://www.gracedouganconsulting.com/img/gdc-logo-512.png",
-    "description": "Remote bookkeeping, QuickBooks setup, and back-office support for small businesses nationwide — based in Novato, CA and serving clients in 13 states.",
-    "telephone": "+1-415-827-9648",
-    "email": "contact@gracedouganconsulting.com",
-    "founder": {
-      "@type": "Person",
-      "name": "Grace Dougan"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Novato",
-      "addressRegion": "CA",
-      "addressCountry": "US"
-    },
-    "areaServed": [
-      { "@type": "City", "name": "Novato" },
-      { "@type": "AdministrativeArea", "name": "Marin County" },
-      { "@type": "State", "name": "California" },
-      { "@type": "Country", "name": "United States" }
-    ],
-    "serviceType": [
-      "Remote Bookkeeping",
-      "QuickBooks Setup and Migration",
-      "Fractional CFO Services",
-      "Back-Office Support",
-      "Business Consulting"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.gracedouganconsulting.com/#org",
+        "name": "Grace Dougan Consulting",
+        "url": "https://www.gracedouganconsulting.com/",
+        "logo": "https://www.gracedouganconsulting.com/img/gdc-logo-512.png",
+        "telephone": "+1-415-878-5550",
+        "email": "contact@gracedouganconsulting.com",
+        "foundingDate": "2010",
+        "sameAs": ["https://www.linkedin.com/in/grace-dougan-20762210/", "https://www.instagram.com/gracedouganconsulting_ca/"],
+        "founder": {
+          "@id": "https://www.gracedouganconsulting.com/#grace"
+        }
+      },
+      {
+        "@type": [
+          "AccountingService",
+          "ProfessionalService"
+        ],
+        "@id": "https://www.gracedouganconsulting.com/#business",
+        "name": "Grace Dougan Consulting",
+        "url": "https://www.gracedouganconsulting.com/",
+        "image": "https://www.gracedouganconsulting.com/img/hero-consulting.jpg",
+        "logo": "https://www.gracedouganconsulting.com/img/gdc-logo-512.png",
+        "description": "Remote bookkeeping, QuickBooks migrations, fractional CFO services and back-office support for small businesses. Based in Novato, California, serving Marin County and clients nationwide.",
+        "telephone": "+1-415-878-5550",
+        "email": "contact@gracedouganconsulting.com",
+        "parentOrganization": {
+          "@id": "https://www.gracedouganconsulting.com/#org"
+        },
+        "founder": {
+          "@id": "https://www.gracedouganconsulting.com/#grace"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Novato",
+          "addressRegion": "CA",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Novato"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Marin County"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "San Francisco Bay Area"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          }
+        ],
+        "serviceType": [
+          "Remote Bookkeeping",
+          "QuickBooks Setup and Migration",
+          "Fractional CFO Services",
+          "Remote Office Management",
+          "Business Strategy",
+          "Business Systems Review"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.gracedouganconsulting.com/#grace",
+        "name": "Grace Dougan",
+        "jobTitle": "Founder",
+        "worksFor": {
+          "@id": "https://www.gracedouganconsulting.com/#org"
+        },
+        "sameAs": ["https://www.linkedin.com/in/grace-dougan-20762210/"],
+        "url": "https://www.gracedouganconsulting.com/"
+      }
     ]
   }
   </script>
@@ -65,8 +124,8 @@
         <li><a href="#services">Services</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#team">Team</a></li>
-        <li><a href="/custom-apps.html">Custom Apps</a></li>
-        <li><a href="/careers.html">Careers</a></li>
+        <li><a href="/custom-apps">Custom Apps</a></li>
+        <li><a href="/careers">Careers</a></li>
         <li><a href="#contact" class="nav__cta">Get in Touch</a></li>
       </ul>
     </div>
@@ -78,7 +137,7 @@
     <div class="hero__content fade-in">
       <p class="hero__eyebrow">Bay Area · Remote · Dedicated</p>
       <h1 class="hero__headline">Run your business.<br /><em>We'll handle<br />the rest.</em></h1>
-      <p class="hero__sub">Remote bookkeeping, back-office support, and strategic guidance for small businesses in the Bay Area and nationwide — so you can focus on what you do best.</p>
+      <p class="hero__sub">Remote bookkeeping, QuickBooks migrations, fractional CFO and back-office support for small businesses in Novato, Marin County and across the U.S. — so you can focus on what you do best.</p>
       <div class="hero__actions">
         <a href="#contact" class="btn btn--dark">Let's Talk</a>
         <a href="#services" class="hero__scroll-link">See Our Services <span aria-hidden="true">↓</span></a>
@@ -122,7 +181,7 @@
     <div class="tools-ticker__wrap">
       <div class="tools-ticker__track">
         <div class="tools-ticker__set">
-          <a class="tools-ticker__item" href="https://ramp.com/partners/grace-dougan-consulting" target="_blank" rel="noopener"><span>Ramp</span></a>
+          <a class="tools-ticker__item" href="https://ramp.com/partners/grace-dougan-consulting" target="_blank" rel="sponsored noopener"><span>Ramp</span></a>
           <a class="tools-ticker__item" href="https://quickbooks.intuit.com/" target="_blank" rel="noopener"><span>QuickBooks</span></a>
           <a class="tools-ticker__item" href="https://www.blackbaud.com/" target="_blank" rel="noopener"><span>Blackbaud</span></a>
           <a class="tools-ticker__item" href="https://www.xero.com" target="_blank" rel="noopener"><span>Xero</span></a>
@@ -132,7 +191,7 @@
           <a class="tools-ticker__item" href="https://www.adp.com/" target="_blank" rel="noopener"><span>ADP</span></a>
           <a class="tools-ticker__item" href="https://www.justworks.com/" target="_blank" rel="noopener"><span>Justworks</span></a>
           <a class="tools-ticker__item" href="https://www.google.com/" target="_blank" rel="noopener"><span>Google</span></a>
-          <a class="tools-ticker__item" href="https://gusto.com/r/grace515" target="_blank" rel="noopener"><span>Gusto</span></a>
+          <a class="tools-ticker__item" href="https://gusto.com/r/grace515" target="_blank" rel="sponsored noopener"><span>Gusto</span></a>
           <a class="tools-ticker__item" href="https://clickup.com/" target="_blank" rel="noopener"><span>ClickUp</span></a>
           <a class="tools-ticker__item" href="https://www.avalara.com/" target="_blank" rel="noopener"><span>Avalara</span></a>
           <a class="tools-ticker__item" href="https://www.paychex.com/" target="_blank" rel="noopener"><span>Paychex</span></a>
@@ -142,7 +201,7 @@
         </div>
         <!-- Duplicate set for seamless loop: hidden from AT and keyboard -->
         <div class="tools-ticker__set" aria-hidden="true">
-          <a tabindex="-1" class="tools-ticker__item" href="https://ramp.com/partners/grace-dougan-consulting" target="_blank" rel="noopener"><span>Ramp</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://ramp.com/partners/grace-dougan-consulting" target="_blank" rel="sponsored noopener"><span>Ramp</span></a>
           <a tabindex="-1" class="tools-ticker__item" href="https://quickbooks.intuit.com/" target="_blank" rel="noopener"><span>QuickBooks</span></a>
           <a tabindex="-1" class="tools-ticker__item" href="https://www.blackbaud.com/" target="_blank" rel="noopener"><span>Blackbaud</span></a>
           <a tabindex="-1" class="tools-ticker__item" href="https://www.xero.com" target="_blank" rel="noopener"><span>Xero</span></a>
@@ -152,7 +211,7 @@
           <a tabindex="-1" class="tools-ticker__item" href="https://www.adp.com/" target="_blank" rel="noopener"><span>ADP</span></a>
           <a tabindex="-1" class="tools-ticker__item" href="https://www.justworks.com/" target="_blank" rel="noopener"><span>Justworks</span></a>
           <a tabindex="-1" class="tools-ticker__item" href="https://www.google.com/" target="_blank" rel="noopener"><span>Google</span></a>
-          <a tabindex="-1" class="tools-ticker__item" href="https://gusto.com/r/grace515" target="_blank" rel="noopener"><span>Gusto</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://gusto.com/r/grace515" target="_blank" rel="sponsored noopener"><span>Gusto</span></a>
           <a tabindex="-1" class="tools-ticker__item" href="https://clickup.com/" target="_blank" rel="noopener"><span>ClickUp</span></a>
           <a tabindex="-1" class="tools-ticker__item" href="https://www.avalara.com/" target="_blank" rel="noopener"><span>Avalara</span></a>
           <a tabindex="-1" class="tools-ticker__item" href="https://www.paychex.com/" target="_blank" rel="noopener"><span>Paychex</span></a>
@@ -181,7 +240,7 @@
               <path d="M15 22h14M22 15v14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
             </svg>
           </div>
-          <h3 class="service-card__title">Business Strategy</h3>
+          <h3 class="service-card__title"><a href="/business-strategy" style="color:inherit;text-decoration:none">Business Strategy</a></h3>
           <p class="service-card__desc">Consulting sessions to build, review, and strengthen your business plan — including budgeting, cash flow analysis, and growth planning.</p>
           <span class="service-card__line"></span>
         </div>
@@ -194,7 +253,7 @@
               <path d="M26 17C26 14.5 18 14.5 18 17.5C18 20.5 26 20.5 26 23.5C26 26.5 18 26.5 18 24" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/>
             </svg>
           </div>
-          <h3 class="service-card__title">Remote Bookkeeping</h3>
+          <h3 class="service-card__title"><a href="/bookkeeping" style="color:inherit;text-decoration:none">Remote Bookkeeping</a></h3>
           <p class="service-card__desc">Current financials, timely reports, invoicing, and collections support — keeping your cash flow healthy and your records spotless.</p>
           <span class="service-card__line"></span>
         </div>
@@ -209,7 +268,7 @@
               <path d="M29 26.5v1.5a3 3 0 0 1-3 3h-2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
             </svg>
           </div>
-          <h3 class="service-card__title">Remote Office Management</h3>
+          <h3 class="service-card__title"><a href="/office-management" style="color:inherit;text-decoration:none">Remote Office Management</a></h3>
           <p class="service-card__desc">Phone answering, scheduling, supply ordering, and travel arrangements — your entire office, managed seamlessly from anywhere.</p>
           <span class="service-card__line"></span>
         </div>
@@ -222,7 +281,7 @@
               <path d="M22 30v-8M19 25l3-3 3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h3 class="service-card__title">QuickBooks Migrations</h3>
+          <h3 class="service-card__title"><a href="/quickbooks-migration" style="color:inherit;text-decoration:none">QuickBooks Migrations</a></h3>
           <p class="service-card__desc">End-to-end Desktop to Online migrations: data transfer, balance verification, report validation, and hands-on post-migration training.</p>
           <span class="service-card__line"></span>
         </div>
@@ -237,7 +296,7 @@
               <rect x="26.5" y="13.5" width="4" height="17.5" rx="0.5" stroke="currentColor" stroke-width="1.2"/>
             </svg>
           </div>
-          <h3 class="service-card__title">Fractional CFO</h3>
+          <h3 class="service-card__title"><a href="/fractional-cfo" style="color:inherit;text-decoration:none">Fractional CFO</a></h3>
           <p class="service-card__desc">Strategic financial leadership — forecasting, board reporting, internal controls, and long-term planning without the cost of a full-time hire.</p>
           <span class="service-card__line"></span>
         </div>
@@ -252,7 +311,7 @@
               <path d="M28.8 28.8l2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
             </svg>
           </div>
-          <h3 class="service-card__title">Systems Review</h3>
+          <h3 class="service-card__title"><a href="/systems-review" style="color:inherit;text-decoration:none">Systems Review</a></h3>
           <p class="service-card__desc">A deep audit of your tools, processes, and workflows — with recommendations to streamline operations and eliminate bottlenecks as you scale.</p>
           <span class="service-card__line"></span>
         </div>
@@ -423,14 +482,6 @@
           </div>
         </div>
 
-        <div class="team-card fade-in">
-          <div class="team-card__photo">
-            <img src="/img/team/candace.webp" width="600" height="395" loading="lazy" decoding="async" alt="Candace" />
-          </div>
-          <div class="team-card__info">
-            <span class="team-card__name">Candace</span>
-          </div>
-        </div>
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
@@ -513,6 +564,15 @@
           </div>
         </div>
 
+        <div class="team-card fade-in">
+          <div class="team-card__photo">
+            <img src="img/heather_web.jpg" alt="Heather" />
+          </div>
+          <div class="team-card__info">
+            <span class="team-card__name">Heather</span>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -582,7 +642,7 @@
         <ul class="contact__details">
           <li>
             <span class="contact__label">Phone</span>
-            <a href="tel:4158279648">415-827-9648</a>
+        <a href="tel:4158785550">415-878-5550</a>
           </li>
           <li>
             <span class="contact__label">Email</span>
@@ -608,6 +668,14 @@
           <input type="email" id="email" name="email" placeholder="jane@yourbusiness.com" autocomplete="email" required aria-required="true" />
         </div>
         <div class="form-group">
+          <label for="mobile">Mobile Phone <span class="form-hint-optional">(optional)</span></label>
+          <input type="tel" id="mobile" name="mobile" placeholder="415-555-0100" autocomplete="tel" />
+        </div>
+        <div class="form-group sms-consent">
+          <input type="checkbox" id="sms_consent" name="sms_consent" value="yes" />
+          <label for="sms_consent">I agree to receive text messages from Grace Dougan Consulting at the mobile number above, such as appointment reminders, document requests and status updates. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our <a href="/sms-terms" target="_blank" rel="noopener">SMS Terms and Conditions<span class="sr-only"> (opens in a new tab)</span></a> and <a href="/sms-privacy" target="_blank" rel="noopener">SMS Privacy Policy<span class="sr-only"> (opens in a new tab)</span></a>.</label>
+        </div>
+        <div class="form-group">
           <label for="service">Service Interest <span class="form-hint-optional">(optional)</span></label>
           <select id="service" name="service">
             <option value="">Select a service…</option>
@@ -628,7 +696,7 @@
         <div id="contactSuccess" class="form-success" role="status" tabindex="-1" hidden>
           Thank you! We'll be in touch within one business day.
         </div>
-        <p class="form-note" style="margin-top:18px;font-size:12px;color:var(--text-mid);letter-spacing:0.04em;">Interested in joining our team? <a href="/careers.html" style="color:var(--gold-text);">See open roles <span aria-hidden="true">&rarr;</span></a></p>
+        <p class="form-note" style="margin-top:18px;font-size:12px;color:var(--text-mid);letter-spacing:0.04em;">Interested in joining our team? <a href="/careers" style="color:var(--gold-text);">See open roles <span aria-hidden="true">&rarr;</span></a></p>
       </form>
       <script>
         async function submitContact(e) {
@@ -669,13 +737,25 @@
           } catch (err) {
             // Typed values are kept so nothing needs to be re-entered.
             btn.disabled = false; btn.textContent = 'Send Message';
-            errBox.textContent = "Sorry, your message didn't send. Your answers are still here, so please try again, or email us at contact@gracedouganconsulting.com or call 415-827-9648.";
+            errBox.textContent = "Sorry, your message didn't send. Your answers are still here, so please try again, or email us at contact@gracedouganconsulting.com or call 415-878-5550.";
             errBox.hidden = false;
           }
         }
       </script>
     </div>
   </section>
+
+  <!-- LINK BAR -->
+  <nav class="linkbar" aria-label="Site links">
+    <div class="container linkbar__inner">
+      <a href="/start-a-project">Start a Project</a>
+      <a href="/custom-apps">Inquire about Custom Apps</a>
+      <a href="/quickbooks-migration">QuickBooks Migration</a>
+      <a href="/bookkeeping">Bookkeeping</a>
+      <a href="/business-strategy">Business Strategy</a>
+      <a href="/fractional-cfo">Fractional CFO</a>
+    </div>
+  </nav>
 
   <!-- LOCATIONS -->
   <section class="locations" id="locations">
@@ -706,18 +786,13 @@
         <span class="footer__logo">Grace Dougan <em>Consulting</em></span>
         <p>Your business in a box.</p>
       </div>
-      <nav class="footer__nav" aria-label="Footer">
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#team">Team</a>
-        <a href="/custom-apps.html">Custom Apps</a>
-        <a href="/careers.html">Careers</a>
-        <a href="#contact">Contact</a>
-      </nav>
       <div class="footer__contact">
-        <a href="tel:4158279648">415-827-9648</a>
+        <a href="tel:4158785550">415-878-5550</a>
         <a href="mailto:contact@gracedouganconsulting.com">contact@gracedouganconsulting.com</a>
+        <a href="https://www.linkedin.com/in/grace-dougan-20762210/" target="_blank" rel="noopener me">LinkedIn</a>
+        <a href="https://www.instagram.com/gracedouganconsulting_ca/" target="_blank" rel="noopener me">Instagram</a>
       </div>
+      <p class="footer__copy"><a href="/sms-terms">SMS Terms and Conditions</a> · <a href="/sms-privacy">SMS Privacy Policy</a></p>
       <p class="footer__copy">© 2026 Grace Dougan Consulting · Novato, CA</p>
     </div>
   </footer>

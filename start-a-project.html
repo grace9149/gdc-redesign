@@ -7,7 +7,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Start a Project — Grace Dougan Consulting</title>
   <meta name="description" content="Tell us what you're tracking today and we'll tell you honestly whether a custom app makes sense for your organization." />
-  <link rel="canonical" href="https://www.gracedouganconsulting.com/start-a-project.html" />
+  <link rel="canonical" href="https://www.gracedouganconsulting.com/start-a-project" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Grace Dougan Consulting" />
+  <meta property="og:title" content="Start a Project — Grace Dougan Consulting" />
+  <meta property="og:description" content="Tell us what you&#x27;re tracking today and we&#x27;ll tell you honestly whether a custom app makes sense for your organization." />
+  <meta property="og:url" content="https://www.gracedouganconsulting.com/start-a-project" />
+  <meta property="og:image" content="https://www.gracedouganconsulting.com/img/hero-consulting.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Start a Project — Grace Dougan Consulting" />
+  <meta name="twitter:description" content="Tell us what you&#x27;re tracking today and we&#x27;ll tell you honestly whether a custom app makes sense for your organization." />
+  <meta name="twitter:image" content="https://www.gracedouganconsulting.com/img/hero-consulting.jpg" />
   <link rel="preload" href="/fonts/montserrat-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/fonts.css" />
   <style>
@@ -98,6 +108,11 @@
       margin-top: 6px; font-size: 12px; color: var(--faint); line-height: 1.5;
     }
 
+    .sms-consent { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; }
+    .form-group.sms-consent input[type="checkbox"] { width: 20px; height: 20px; flex: none; margin-top: 2px; padding: 0; }
+    .form-group.sms-consent label { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 13px; line-height: 1.6; color: var(--muted); margin: 0; }
+    .form-group.sms-consent a { color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
+
     .btn-submit {
       display: inline-block; width: 100%;
       font-family: 'Montserrat', sans-serif;
@@ -178,7 +193,7 @@
     <div class="nav__inner">
       <a href="/" class="nav__logo">Grace Dougan Consulting</a>
       <div class="nav__right">
-        <a href="/custom-apps.html" class="nav__home">Custom Apps</a>
+        <a href="/custom-apps" class="nav__home">Custom Apps</a>
         <a href="/" class="nav__home">Home</a>
       </div>
     </div>
@@ -209,6 +224,14 @@
           <input type="email" id="email" name="email" placeholder="jane@yourorganization.com" autocomplete="email" required aria-required="true" />
         </div>
 
+        <div class="form-group">
+          <label for="mobile">Mobile Phone <span class="req-note">(optional)</span></label>
+          <input type="tel" id="mobile" name="mobile" placeholder="415-555-0100" autocomplete="tel" />
+        </div>
+        <div class="form-group sms-consent">
+          <input type="checkbox" id="sms_consent" name="sms_consent" value="yes" />
+          <label for="sms_consent">I agree to receive text messages from Grace Dougan Consulting at the mobile number above, such as appointment reminders, document requests and status updates. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our <a href="/sms-terms" target="_blank" rel="noopener">SMS Terms and Conditions<span class="sr-only"> (opens in a new tab)</span></a> and <a href="/sms-privacy" target="_blank" rel="noopener">SMS Privacy Policy<span class="sr-only"> (opens in a new tab)</span></a>.</label>
+        </div>
         <div class="form-group">
           <label for="organization">Organization <span class="req-note">(optional)</span></label>
           <input type="text" id="organization" name="organization" placeholder="Your company or nonprofit" autocomplete="organization" />
@@ -258,7 +281,7 @@
       </form>
 
       <p class="alt-contact">
-        Prefer to reach out directly? Call <a href="tel:4158279648">415-827-9648</a>
+        Prefer to reach out directly? Call <a href="tel:4158785550">415-878-5550</a>
         or email <a href="mailto:contact@gracedouganconsulting.com">contact@gracedouganconsulting.com</a>.
       </p>
     </div>
@@ -270,7 +293,7 @@
     <div class="footer__inner">
       <span>© 2026 Grace Dougan Consulting</span>
       <div class="footer__links">
-        <a href="tel:4158279648">415-827-9648</a>
+        <a href="tel:4158785550">415-878-5550</a>
         <a href="mailto:contact@gracedouganconsulting.com">contact@gracedouganconsulting.com</a>
       </div>
     </div>
@@ -318,7 +341,7 @@
       } catch (err) {
         // Typed values are kept so nothing needs to be re-entered.
         btn.disabled = false; btn.textContent = 'Send';
-        errBox.textContent = "Sorry, your message didn't send. Your answers are still here, so please try again, or email us at contact@gracedouganconsulting.com or call 415-827-9648.";
+        errBox.textContent = "Sorry, your message didn't send. Your answers are still here, so please try again, or email us at contact@gracedouganconsulting.com or call 415-878-5550.";
         errBox.hidden = false;
       }
     }
