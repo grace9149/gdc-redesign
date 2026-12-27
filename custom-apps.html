@@ -8,20 +8,21 @@
   <title>Custom Apps — Grace Dougan Consulting</title>
   <meta name="description" content="Grace Dougan Consulting builds custom software for small businesses and nonprofits that have outgrown their spreadsheets — see RCD Hub and Vantage Tracker." />
   <link rel="canonical" href="https://www.gracedouganconsulting.com/custom-apps.html" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/montserrat-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/fonts.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --ink: #111111;
       --muted: #444444;
-      --faint: #888888;
+      --faint: #66665F;
       --line: #E2DDD6;
       --paper: #FAF8F4;
       --gold: #B8975A;
       --gold-light: #D4AF72;
+      --gold-text: #7F6230;
+      --line-field: #8A8A82;
     }
 
     html { font-size: 16px; }
@@ -51,17 +52,17 @@
       display: flex; align-items: center; gap: 28px;
     }
     .nav__home {
-      font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--muted); text-decoration: none;
     }
     .nav__home:hover { color: var(--ink); }
     .nav__apply {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--ink); text-decoration: none;
       border-bottom: 1px solid var(--gold);
       padding-bottom: 2px;
     }
-    .nav__apply:hover { color: var(--gold); }
+    .nav__apply:hover { color: var(--gold-text); }
 
     /* ── LAYOUT ── */
     .page { max-width: 680px; margin: 0 auto; padding: 0 24px; }
@@ -69,8 +70,8 @@
     /* ── INTRO ── */
     .intro { padding: 88px 0 48px; text-align: center; }
     .intro__eyebrow {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 18px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold-text); margin-bottom: 18px;
     }
     .intro__title {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -86,7 +87,7 @@
     /* ── SECTIONS ── */
     .section { padding: 44px 0; border-top: 1px solid var(--line); }
     .section__label {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--faint); margin-bottom: 20px;
     }
     .section p { color: var(--muted); margin-bottom: 14px; max-width: 560px; }
@@ -103,7 +104,7 @@
     .steps li::before {
       content: counter(step);
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 22px; color: var(--gold); flex-shrink: 0; width: 24px;
+      font-size: 22px; color: var(--gold-text); flex-shrink: 0; width: 24px;
     }
     .steps strong { display: block; color: var(--ink); font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
     .steps span { color: var(--muted); font-size: 14px; }
@@ -122,14 +123,14 @@
     .work-item__desc { color: var(--muted); font-size: 14px; max-width: 560px; }
     .work-item__link {
       font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-light);
+      color: var(--gold-text); text-decoration: none; border-bottom: 1px solid var(--gold-light);
       padding-bottom: 2px; align-self: flex-start;
     }
     .work-item__link:hover { color: var(--ink); border-color: var(--ink); }
 
     /* Good fit / not a fit */
     .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    .fit-grid h3 {
+    .fit-grid h2 {
       font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--ink); margin-bottom: 12px;
     }
@@ -139,7 +140,7 @@
       margin-bottom: 8px; line-height: 1.6;
     }
     .fit-grid li::before {
-      content: '—'; position: absolute; left: 0; color: var(--gold);
+      content: '—'; position: absolute; left: 0; color: var(--gold-text);
     }
 
     /* CTA */
@@ -157,7 +158,7 @@
       padding: 15px 32px; text-decoration: none;
       transition: background 0.2s;
     }
-    .btn-apply:hover { background: var(--gold); }
+    .btn-apply:hover { background: var(--gold-text); }
 
     /* ── FOOTER ── */
     .footer {
@@ -180,12 +181,44 @@
       .page { padding: 0 20px; }
       .fit-grid { grid-template-columns: 1fr; gap: 24px; }
     }
+
+    .section p a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+    /* ── ACCESSIBILITY ── */
+    .skip-link {
+      position: fixed; left: 8px; top: -100px; z-index: 1000;
+      padding: 12px 20px; background: #111; color: #fff;
+      font-size: 14px; font-weight: 600;
+    }
+    .skip-link:focus { top: 8px; }
+    .sr-only {
+      position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+      outline: 2px solid #7F6230; outline-offset: 2px;
+    }
+    main:focus { outline: none; }
+    .form-error {
+      margin-top: 16px; padding: 14px 16px; background: #FFF4F2;
+      border: 1px solid #9B2C1F; color: #7A1F14; font-size: 14px; line-height: 1.6;
+    }
+    .form-error[hidden], .form-success[hidden] { display: none; }
+    .req-note { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--faint); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- NAV -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Primary">
     <div class="nav__inner">
       <a href="/" class="nav__logo">Grace Dougan Consulting</a>
       <div class="nav__right">
@@ -195,7 +228,7 @@
     </div>
   </nav>
 
-  <main class="page">
+  <main id="main" class="page" tabindex="-1">
 
     <!-- INTRO -->
     <div class="intro">
@@ -250,12 +283,12 @@
         <li class="work-item">
           <span class="work-item__name">Vantage Tracker</span>
           <p class="work-item__desc">A project, budget, and time tracker built to replace the spreadsheets teams use to track hours, budgets, and project progress — with each client getting their own dedicated, secure deployment.</p>
-          <a class="work-item__link" href="https://vantagetracker.net" target="_blank" rel="noopener">Visit vantagetracker.net &rarr;</a>
+          <a class="work-item__link" href="https://vantagetracker.net" target="_blank" rel="noopener">Visit vantagetracker.net <span aria-hidden="true">&rarr;</span></a>
         </li>
         <li class="work-item">
           <span class="work-item__name">Vantage Tracker for RCDs</span>
           <p class="work-item__desc">A shared hub built for Resource Conservation Districts to manage grants, memberships, and organization data in one place — replacing a patchwork of shared spreadsheets with a single dashboard everyone can trust.</p>
-          <a class="work-item__link" href="https://rcdhub.net" target="_blank" rel="noopener">Visit rcdhub.net &rarr;</a>
+          <a class="work-item__link" href="https://rcdhub.net" target="_blank" rel="noopener">Visit rcdhub.net <span aria-hidden="true">&rarr;</span></a>
         </li>
       </ul>
     </div>
@@ -265,7 +298,7 @@
       <p class="section__label">Is This a Fit?</p>
       <div class="fit-grid">
         <div>
-          <h3>Good Signs</h3>
+          <h2>Good Signs</h2>
           <ul>
             <li>A spreadsheet that multiple people edit and it keeps breaking</li>
             <li>You've outgrown "just add another tab"</li>

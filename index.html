@@ -8,12 +8,11 @@
   <title>Remote Bookkeeping &amp; Back-Office Services for Small Businesses | Grace Dougan Consulting</title>
   <meta name="description" content="Remote bookkeeping, QuickBooks setup, and back-office support for small businesses nationwide — based in Novato, CA and serving clients in 13 states. Book a free consultation with Grace Dougan Consulting." />
   <link rel="canonical" href="https://www.gracedouganconsulting.com/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/montserrat-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/cormorant-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="/img/hero-consulting-1280.webp" imagesrcset="/img/hero-consulting-800.webp 800w, /img/hero-consulting-1280.webp 1280w, /img/hero-consulting-1920.webp 1920w" imagesizes="(max-width: 900px) 100vw, 52vw" fetchpriority="high" />
+  <link rel="stylesheet" href="/css/fonts.css" />
   <link rel="stylesheet" href="css/version-a.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,15 +50,16 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- NAV -->
-  <nav class="nav" id="nav">
+  <nav class="nav" id="nav" aria-label="Primary">
     <div class="nav__inner">
-      <a href="#" class="nav__logo">
+      <a href="/" class="nav__logo">
         Grace Dougan <em>Consulting</em>
       </a>
-      <button class="nav__toggle" id="navToggle" aria-label="Open menu">
-        <span></span><span></span><span></span>
+      <button type="button" class="nav__toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
       <ul class="nav__links" id="navLinks">
         <li><a href="#services">Services</a></li>
@@ -72,6 +72,7 @@
     </div>
   </nav>
 
+  <main id="main" tabindex="-1">
   <!-- HERO -->
   <section class="hero">
     <div class="hero__content fade-in">
@@ -80,16 +81,20 @@
       <p class="hero__sub">Remote bookkeeping, back-office support, and strategic guidance for small businesses in the Bay Area and nationwide — so you can focus on what you do best.</p>
       <div class="hero__actions">
         <a href="#contact" class="btn btn--dark">Let's Talk</a>
-        <a href="#services" class="hero__scroll-link">See Our Services ↓</a>
+        <a href="#services" class="hero__scroll-link">See Our Services <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <div class="hero__image-col">
       <img
-        src="/img/hero-consulting.jpg"
+        src="/img/hero-consulting-1280.webp"
+        srcset="/img/hero-consulting-800.webp 800w, /img/hero-consulting-1280.webp 1280w, /img/hero-consulting-1920.webp 1920w"
+        sizes="(max-width: 900px) 100vw, 52vw"
+        width="1920" height="1280"
+        fetchpriority="high"
         alt="Balanced stones on a beach at sunset, symbolizing steady, well-run business operations"
         class="hero__photo"
       />
-      <div class="hero__image-overlay"></div>
+      <div class="hero__image-overlay" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -110,44 +115,51 @@
 
   <!-- TOOLS TICKER -->
   <div class="tools-ticker">
-    <p class="tools-ticker__label">Tools we work in every day</p>
+    <div class="tools-ticker__head">
+      <p class="tools-ticker__label">Tools we work in every day</p>
+      <button type="button" class="tools-ticker__toggle" id="tickerToggle" aria-pressed="false"><span class="tools-ticker__toggle-text">Pause</span><span class="sr-only"> scrolling tools list</span></button>
+    </div>
     <div class="tools-ticker__wrap">
       <div class="tools-ticker__track">
-        <a class="tools-ticker__item" href="https://ramp.com/partners/grace-dougan-consulting" target="_blank" rel="noopener"><span>Ramp</span></a>
-        <a class="tools-ticker__item" href="https://quickbooks.intuit.com/" target="_blank" rel="noopener"><span>QuickBooks</span></a>
-        <a class="tools-ticker__item" href="https://www.blackbaud.com/" target="_blank" rel="noopener"><span>Blackbaud</span></a>
-        <a class="tools-ticker__item" href="https://www.xero.com" target="_blank" rel="noopener"><span>Xero</span></a>
-        <a class="tools-ticker__item" href="https://www.getharvest.com/" target="_blank" rel="noopener"><span>Harvest</span></a>
-        <a class="tools-ticker__item" href="https://www.netsuite.com/portal/home.shtml" target="_blank" rel="noopener"><span>NetSuite</span></a>
-        <a class="tools-ticker__item" href="https://www.waveapps.com/" target="_blank" rel="noopener"><span>Wave</span></a>
-        <a class="tools-ticker__item" href="https://www.adp.com/" target="_blank" rel="noopener"><span>ADP</span></a>
-        <a class="tools-ticker__item" href="https://www.justworks.com/" target="_blank" rel="noopener"><span>Justworks</span></a>
-        <a class="tools-ticker__item" href="https://www.google.com/" target="_blank" rel="noopener"><span>Google</span></a>
-        <a class="tools-ticker__item" href="https://gusto.com/r/grace515" target="_blank" rel="noopener"><span>Gusto</span></a>
-        <a class="tools-ticker__item" href="https://clickup.com/" target="_blank" rel="noopener"><span>ClickUp</span></a>
-        <a class="tools-ticker__item" href="https://www.avalara.com/" target="_blank" rel="noopener"><span>Avalara</span></a>
-        <a class="tools-ticker__item" href="https://www.paychex.com/" target="_blank" rel="noopener"><span>Paychex</span></a>
-        <a class="tools-ticker__item" href="https://www.microsoft.com/" target="_blank" rel="noopener"><span>Microsoft</span></a>
-        <a class="tools-ticker__item" href="https://slack.com/" target="_blank" rel="noopener"><span>Slack</span></a>
-        <a class="tools-ticker__item" href="https://www.bill.com/" target="_blank" rel="noopener"><span>Bill.com</span></a>
-        <!-- Duplicate for seamless loop -->
-        <a class="tools-ticker__item" href="https://ramp.com/partners/grace-dougan-consulting" target="_blank" rel="noopener"><span>Ramp</span></a>
-        <a class="tools-ticker__item" href="https://quickbooks.intuit.com/" target="_blank" rel="noopener"><span>QuickBooks</span></a>
-        <a class="tools-ticker__item" href="https://www.blackbaud.com/" target="_blank" rel="noopener"><span>Blackbaud</span></a>
-        <a class="tools-ticker__item" href="https://www.xero.com" target="_blank" rel="noopener"><span>Xero</span></a>
-        <a class="tools-ticker__item" href="https://www.getharvest.com/" target="_blank" rel="noopener"><span>Harvest</span></a>
-        <a class="tools-ticker__item" href="https://www.netsuite.com/portal/home.shtml" target="_blank" rel="noopener"><span>NetSuite</span></a>
-        <a class="tools-ticker__item" href="https://www.waveapps.com/" target="_blank" rel="noopener"><span>Wave</span></a>
-        <a class="tools-ticker__item" href="https://www.adp.com/" target="_blank" rel="noopener"><span>ADP</span></a>
-        <a class="tools-ticker__item" href="https://www.justworks.com/" target="_blank" rel="noopener"><span>Justworks</span></a>
-        <a class="tools-ticker__item" href="https://www.google.com/" target="_blank" rel="noopener"><span>Google</span></a>
-        <a class="tools-ticker__item" href="https://gusto.com/r/grace515" target="_blank" rel="noopener"><span>Gusto</span></a>
-        <a class="tools-ticker__item" href="https://clickup.com/" target="_blank" rel="noopener"><span>ClickUp</span></a>
-        <a class="tools-ticker__item" href="https://www.avalara.com/" target="_blank" rel="noopener"><span>Avalara</span></a>
-        <a class="tools-ticker__item" href="https://www.paychex.com/" target="_blank" rel="noopener"><span>Paychex</span></a>
-        <a class="tools-ticker__item" href="https://www.microsoft.com/" target="_blank" rel="noopener"><span>Microsoft</span></a>
-        <a class="tools-ticker__item" href="https://slack.com/" target="_blank" rel="noopener"><span>Slack</span></a>
-        <a class="tools-ticker__item" href="https://www.bill.com/" target="_blank" rel="noopener"><span>Bill.com</span></a>
+        <div class="tools-ticker__set">
+          <a class="tools-ticker__item" href="https://ramp.com/partners/grace-dougan-consulting" target="_blank" rel="noopener"><span>Ramp</span></a>
+          <a class="tools-ticker__item" href="https://quickbooks.intuit.com/" target="_blank" rel="noopener"><span>QuickBooks</span></a>
+          <a class="tools-ticker__item" href="https://www.blackbaud.com/" target="_blank" rel="noopener"><span>Blackbaud</span></a>
+          <a class="tools-ticker__item" href="https://www.xero.com" target="_blank" rel="noopener"><span>Xero</span></a>
+          <a class="tools-ticker__item" href="https://www.getharvest.com/" target="_blank" rel="noopener"><span>Harvest</span></a>
+          <a class="tools-ticker__item" href="https://www.netsuite.com/portal/home.shtml" target="_blank" rel="noopener"><span>NetSuite</span></a>
+          <a class="tools-ticker__item" href="https://www.waveapps.com/" target="_blank" rel="noopener"><span>Wave</span></a>
+          <a class="tools-ticker__item" href="https://www.adp.com/" target="_blank" rel="noopener"><span>ADP</span></a>
+          <a class="tools-ticker__item" href="https://www.justworks.com/" target="_blank" rel="noopener"><span>Justworks</span></a>
+          <a class="tools-ticker__item" href="https://www.google.com/" target="_blank" rel="noopener"><span>Google</span></a>
+          <a class="tools-ticker__item" href="https://gusto.com/r/grace515" target="_blank" rel="noopener"><span>Gusto</span></a>
+          <a class="tools-ticker__item" href="https://clickup.com/" target="_blank" rel="noopener"><span>ClickUp</span></a>
+          <a class="tools-ticker__item" href="https://www.avalara.com/" target="_blank" rel="noopener"><span>Avalara</span></a>
+          <a class="tools-ticker__item" href="https://www.paychex.com/" target="_blank" rel="noopener"><span>Paychex</span></a>
+          <a class="tools-ticker__item" href="https://www.microsoft.com/" target="_blank" rel="noopener"><span>Microsoft</span></a>
+          <a class="tools-ticker__item" href="https://slack.com/" target="_blank" rel="noopener"><span>Slack</span></a>
+          <a class="tools-ticker__item" href="https://www.bill.com/" target="_blank" rel="noopener"><span>Bill.com</span></a>
+        </div>
+        <!-- Duplicate set for seamless loop: hidden from AT and keyboard -->
+        <div class="tools-ticker__set" aria-hidden="true">
+          <a tabindex="-1" class="tools-ticker__item" href="https://ramp.com/partners/grace-dougan-consulting" target="_blank" rel="noopener"><span>Ramp</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://quickbooks.intuit.com/" target="_blank" rel="noopener"><span>QuickBooks</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://www.blackbaud.com/" target="_blank" rel="noopener"><span>Blackbaud</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://www.xero.com" target="_blank" rel="noopener"><span>Xero</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://www.getharvest.com/" target="_blank" rel="noopener"><span>Harvest</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://www.netsuite.com/portal/home.shtml" target="_blank" rel="noopener"><span>NetSuite</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://www.waveapps.com/" target="_blank" rel="noopener"><span>Wave</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://www.adp.com/" target="_blank" rel="noopener"><span>ADP</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://www.justworks.com/" target="_blank" rel="noopener"><span>Justworks</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://www.google.com/" target="_blank" rel="noopener"><span>Google</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://gusto.com/r/grace515" target="_blank" rel="noopener"><span>Gusto</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://clickup.com/" target="_blank" rel="noopener"><span>ClickUp</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://www.avalara.com/" target="_blank" rel="noopener"><span>Avalara</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://www.paychex.com/" target="_blank" rel="noopener"><span>Paychex</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://www.microsoft.com/" target="_blank" rel="noopener"><span>Microsoft</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://slack.com/" target="_blank" rel="noopener"><span>Slack</span></a>
+          <a tabindex="-1" class="tools-ticker__item" href="https://www.bill.com/" target="_blank" rel="noopener"><span>Bill.com</span></a>
+        </div>
       </div>
     </div>
   </div>
@@ -164,7 +176,7 @@
 
         <div class="service-card">
           <div class="service-card__icon">
-            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="22" cy="22" r="21" stroke="currentColor" stroke-width="1.2"/>
               <path d="M15 22h14M22 15v14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
             </svg>
@@ -176,7 +188,7 @@
 
         <div class="service-card">
           <div class="service-card__icon">
-            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="22" cy="22" r="21" stroke="currentColor" stroke-width="1.2"/>
               <path d="M22 12.5v19" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
               <path d="M26 17C26 14.5 18 14.5 18 17.5C18 20.5 26 20.5 26 23.5C26 26.5 18 26.5 18 24" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/>
@@ -189,7 +201,7 @@
 
         <div class="service-card">
           <div class="service-card__icon">
-            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="22" cy="22" r="21" stroke="currentColor" stroke-width="1.2"/>
               <path d="M15 22a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
               <rect x="13" y="21" width="3.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
@@ -204,7 +216,7 @@
 
         <div class="service-card">
           <div class="service-card__icon">
-            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="22" cy="22" r="21" stroke="currentColor" stroke-width="1.2"/>
               <path d="M29 25.5a4.5 4.5 0 0 0-1-8.9h-.6A7 7 0 1 0 15 23.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M22 30v-8M19 25l3-3 3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -217,7 +229,7 @@
 
         <div class="service-card">
           <div class="service-card__icon">
-            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="22" cy="22" r="21" stroke="currentColor" stroke-width="1.2"/>
               <path d="M12 31h20" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
               <rect x="13.5" y="23.5" width="4" height="7.5" rx="0.5" stroke="currentColor" stroke-width="1.2"/>
@@ -232,7 +244,7 @@
 
         <div class="service-card">
           <div class="service-card__icon">
-            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="22" cy="22" r="21" stroke="currentColor" stroke-width="1.2"/>
               <rect x="15" y="14" width="11" height="14" rx="1" stroke="currentColor" stroke-width="1.2"/>
               <path d="M18 18h5M18 21h5M18 24h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
@@ -255,7 +267,9 @@
       <div class="about__photo fade-in">
         <div class="about__photo-frame">
           <img
-            src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/1536167412555-TM2XCZHB9CWAIOBD0GZG/GDC_Headshot_Grace_3a.jpg"
+            src="/img/team/grace.webp"
+            width="600" height="400"
+            loading="lazy" decoding="async"
             alt="Grace Dougan"
             class="about__photo-img"
           />
@@ -311,7 +325,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/1536167412555-TM2XCZHB9CWAIOBD0GZG/GDC_Headshot_Grace_3a.jpg" alt="Grace Dougan" />
+            <img src="/img/team/grace.webp" width="600" height="400" loading="lazy" decoding="async" alt="Grace Dougan" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Grace Dougan</span>
@@ -321,7 +335,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/1534182583445-HRW0A3CG7PLJ5GHHN8TD/Blink-Corte-Madera-color-2016-11-28-23-14-45-240-1194833-full.jpg" alt="Zina" />
+            <img src="/img/team/zina.webp" width="600" height="400" loading="lazy" decoding="async" alt="Zina" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Zina</span>
@@ -330,7 +344,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/1536164577022-XLESVN7YE6YMK8ATJODD/GDC_Headshot_Tim_Groppe3_crop.jpg" alt="Tim" />
+            <img src="/img/team/tim.webp" width="600" height="423" loading="lazy" decoding="async" alt="Tim" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Tim</span>
@@ -339,7 +353,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/1583868362978-UN2NPTJDOJXUM4YLYMKT/GDC_Headshot_VerneePittman_986x649.jpg" alt="Vernee" />
+            <img src="/img/team/vernee.webp" width="600" height="395" loading="lazy" decoding="async" alt="Vernee" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Vernee</span>
@@ -348,7 +362,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/1633122014385-WJSF9BJCA53ZH399FW0G/Amanda_Esquivel_web.jpg" alt="Amanda" />
+            <img src="/img/team/amanda.webp" width="600" height="395" loading="lazy" decoding="async" alt="Amanda" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Amanda</span>
@@ -357,7 +371,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/1633119474609-DJ70OYY4NRQT474SRAZP/StephanieStallo_web.jpg" alt="Stephanie" />
+            <img src="/img/team/stephanie.webp" width="600" height="395" loading="lazy" decoding="async" alt="Stephanie" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Stephanie</span>
@@ -366,7 +380,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/2dfe8969-843c-42a6-8249-770d9d92f813/andrew_web.jpg" alt="Andrew" />
+            <img src="/img/team/andrew.webp" width="600" height="395" loading="lazy" decoding="async" alt="Andrew" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Andrew</span>
@@ -375,7 +389,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/35fa0b30-98d0-41d5-9e18-e756a73533a9/dami_web.jpg" alt="Dami" />
+            <img src="/img/team/dami.webp" width="600" height="395" loading="lazy" decoding="async" alt="Dami" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Dami</span>
@@ -384,7 +398,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/5fc684ec-6bc4-4736-a9ba-ddf966728954/hakop_web.jpg" alt="Hakop" />
+            <img src="/img/team/hakop.webp" width="600" height="395" loading="lazy" decoding="async" alt="Hakop" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Hakop</span>
@@ -393,7 +407,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/3fba565b-a6a1-4a86-a240-27c8629e15fb/maribelle_web.jpg" alt="Maribelle" />
+            <img src="/img/team/maribelle.webp" width="600" height="395" loading="lazy" decoding="async" alt="Maribelle" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Maribelle</span>
@@ -402,7 +416,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/af36b494-a004-41fa-8b24-71eb46cee1ca/nadia_web.jpg" alt="Nadia" />
+            <img src="/img/team/nadia.webp" width="600" height="395" loading="lazy" decoding="async" alt="Nadia" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Nadia</span>
@@ -411,7 +425,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/76527475-cbdb-478a-a888-81ad29219d95/candace_web3.jpg" alt="Candace" />
+            <img src="/img/team/candace.webp" width="600" height="395" loading="lazy" decoding="async" alt="Candace" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Candace</span>
@@ -420,7 +434,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/83100831-5a38-453d-996e-5fb3ef780c38/jenny_web.jpg" alt="Jenny" />
+            <img src="/img/team/jenny.webp" width="600" height="395" loading="lazy" decoding="async" alt="Jenny" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Jenny</span>
@@ -429,7 +443,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/2afd191a-b20b-400e-a526-9ca35d8a096f/Jeremy_Parker_web.jpg" alt="Jeremy" />
+            <img src="/img/team/jeremy.webp" width="561" height="368" loading="lazy" decoding="async" alt="Jeremy" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Jeremy</span>
@@ -438,7 +452,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/5de26969-4d2c-4f8c-8581-a6dc44c978f5/Grant_McElhinnie_web.jpg" alt="Grant" />
+            <img src="/img/team/grant.webp" width="600" height="394" loading="lazy" decoding="async" alt="Grant" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Grant</span>
@@ -447,7 +461,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/a5c4f3f8-6c35-4f62-b3a9-9a8d553c68e3/Steven_Kuzmenko_2.jpg" alt="Steven" />
+            <img src="/img/team/steven.webp" width="600" height="393" loading="lazy" decoding="async" alt="Steven" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Steven</span>
@@ -456,7 +470,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/016e98c3-1abc-428a-9e63-bc78f658d3e3/Raquel_Warner_2024_web2.jpg" alt="Raquel" />
+            <img src="/img/team/raquel.webp" width="306" height="201" loading="lazy" decoding="async" alt="Raquel" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Raquel</span>
@@ -465,7 +479,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/12c34bb7-2ffe-4c15-9971-db4fff47653d/Lacey+Bartholomew_web.jpg" alt="Lacey" />
+            <img src="/img/team/lacey.webp" width="600" height="396" loading="lazy" decoding="async" alt="Lacey" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Lacey</span>
@@ -474,7 +488,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="img/katy_web.jpg" alt="Katy" />
+            <img src="/img/team/katy.webp" width="600" height="600" loading="lazy" decoding="async" alt="Katy" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Katy</span>
@@ -483,7 +497,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="img/melissa_web.jpg" alt="Melissa" />
+            <img src="/img/team/melissa.webp" width="600" height="600" loading="lazy" decoding="async" alt="Melissa" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Melissa</span>
@@ -492,7 +506,7 @@
 
         <div class="team-card fade-in">
           <div class="team-card__photo">
-            <img src="img/samia_web.jpg" alt="Samia" />
+            <img src="/img/team/samia.webp" width="600" height="600" loading="lazy" decoding="async" alt="Samia" />
           </div>
           <div class="team-card__info">
             <span class="team-card__name">Samia</span>
@@ -512,7 +526,7 @@
       </div>
       <div class="testimonials__grid">
         <div class="testimonial-card fade-in">
-          <div class="testimonial-card__mark">&ldquo;</div>
+          <div class="testimonial-card__mark" aria-hidden="true">&ldquo;</div>
           <p class="testimonial-card__quote">Grace Dougan Consulting has been my rock for the past 10 years, seamlessly managing everything from financial tracking to billing with total reliability and care. They make the business side of my practice feel effortless, so I never have to worry about it.</p>
           <div class="testimonial-card__author">
             <span class="author-name">Small Business Owner</span>
@@ -520,7 +534,7 @@
           </div>
         </div>
         <div class="testimonial-card fade-in">
-          <div class="testimonial-card__mark">&ldquo;</div>
+          <div class="testimonial-card__mark" aria-hidden="true">&ldquo;</div>
           <p class="testimonial-card__quote">In the months since Grace Dougan and her team began working with our small independent private school, I have come to appreciate the kind, persistent way she has invested deeply, to better know the complex human and financial sides of our 134-year-old institution. Grace works hard, she cares about the details, she pushes when needed, and she always has one more way for us to solve the toughest problems — all from the other side of the country. Simply wonderful and amazing.</p>
           <div class="testimonial-card__author">
             <span class="author-name">Independent School Administrator</span>
@@ -528,7 +542,7 @@
           </div>
         </div>
         <div class="testimonial-card fade-in">
-          <div class="testimonial-card__mark">&ldquo;</div>
+          <div class="testimonial-card__mark" aria-hidden="true">&ldquo;</div>
           <p class="testimonial-card__quote">I have relied on the expertise of Grace Dougan Consulting for more than 20 years and cannot imagine running my design business without them. They function as my HR, IT, Admin and Finance departments all in one and know my business as well as I do, if not better. Their support has allowed me to focus on the parts of my work I enjoy the most, being strategic and creative. I believe any small business would benefit from working with their dedicated, efficient and personable team. I could not recommend them more highly.</p>
           <div class="testimonial-card__author">
             <span class="author-name">CEO</span>
@@ -543,7 +557,9 @@
   <section class="cta-banner">
     <div class="cta-banner__bg">
       <img
-        src="img/golden-gate.jpg"
+        src="/img/golden-gate.webp"
+        width="1600" height="970"
+        loading="lazy" decoding="async"
         alt=""
         aria-hidden="true"
         class="cta-banner__bg-img"
@@ -578,20 +594,21 @@
           </li>
         </ul>
         <div class="contact__wavy">
-          <img src="https://images.squarespace-cdn.com/content/v1/5b64781e12b13f3a5850dac1/1534962104072-Y45RFHP37FY9YR2KBMPZ/GDC_WavyLines_Light.png" alt="" aria-hidden="true" />
+          <img src="/img/gdc-wavy-lines.webp" width="360" height="94" loading="lazy" decoding="async" alt="" aria-hidden="true" />
         </div>
       </div>
-      <form class="contact__form fade-in" id="contactForm" onsubmit="submitContact(event)">
+      <form class="contact__form fade-in" id="contactForm" onsubmit="submitContact(event)" novalidate>
+        <p class="form-required-note">Fields marked (required) must be completed.</p>
         <div class="form-group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+          <label for="name">Your Name <span class="form-hint-optional">(required)</span></label>
+          <input type="text" id="name" name="name" placeholder="Jane Smith" autocomplete="name" required aria-required="true" />
         </div>
         <div class="form-group">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" placeholder="jane@yourbusiness.com" required />
+          <label for="email">Email Address <span class="form-hint-optional">(required)</span></label>
+          <input type="email" id="email" name="email" placeholder="jane@yourbusiness.com" autocomplete="email" required aria-required="true" />
         </div>
         <div class="form-group">
-          <label for="service">Service Interest</label>
+          <label for="service">Service Interest <span class="form-hint-optional">(optional)</span></label>
           <select id="service" name="service">
             <option value="">Select a service…</option>
             <option>Business Strategy</option>
@@ -603,32 +620,57 @@
           </select>
         </div>
         <div class="form-group">
-          <label for="message">Message</label>
+          <label for="message">Message <span class="form-hint-optional">(optional)</span></label>
           <textarea id="message" name="message" rows="4" placeholder="Tell us a bit about your business and what you need…"></textarea>
         </div>
         <button type="submit" class="btn btn--dark btn--full" id="contactBtn">Send Message</button>
-        <div id="contactSuccess" style="display:none;margin-top:16px;padding:16px;background:#fdf9f3;border:1px solid #D4AF72;font-size:13px;color:#444;text-align:center;">
+        <div id="contactError" class="form-error" role="alert" hidden></div>
+        <div id="contactSuccess" class="form-success" role="status" tabindex="-1" hidden>
           Thank you! We'll be in touch within one business day.
         </div>
-        <p style="margin-top:18px;font-size:11px;color:#aaa;letter-spacing:0.04em;">Interested in joining our team? <a href="/careers.html" style="color:#B8975A;text-decoration:none;border-bottom:1px solid #D4AF72;">See open roles &rarr;</a></p>
+        <p class="form-note" style="margin-top:18px;font-size:12px;color:var(--text-mid);letter-spacing:0.04em;">Interested in joining our team? <a href="/careers.html" style="color:var(--gold-text);">See open roles <span aria-hidden="true">&rarr;</span></a></p>
       </form>
       <script>
         async function submitContact(e) {
           e.preventDefault();
+          const form = document.getElementById('contactForm');
           const btn = document.getElementById('contactBtn');
+          const errBox = document.getElementById('contactError');
+          const ok = document.getElementById('contactSuccess');
+          errBox.hidden = true; errBox.textContent = '';
+
+          // Native validation is off (novalidate) so messages can be shown on the page.
+          const name = form.elements.name, email = form.elements.email;
+          const problems = [];
+          if (!name.value.trim()) problems.push(['Please enter your name.', name]);
+          if (!email.value.trim()) problems.push(['Please enter your email address.', email]);
+          else if (!email.validity.valid) problems.push(['Please enter a valid email address, like jane@yourbusiness.com.', email]);
+          if (problems.length) {
+            errBox.textContent = problems.map(p => p[0]).join(' ');
+            errBox.hidden = false;
+            problems[0][1].focus();
+            problems.forEach(p => p[1].setAttribute('aria-invalid', 'true'));
+            return;
+          }
+          [name, email].forEach(el => el.removeAttribute('aria-invalid'));
+
           btn.disabled = true; btn.textContent = 'Sending…';
           try {
-            await fetch('https://formspree.io/f/mbdqgvje', {
+            const res = await fetch('https://formspree.io/f/mbdqgvje', {
               method: 'POST',
               headers: { 'Accept': 'application/json' },
-              body: new FormData(document.getElementById('contactForm'))
+              body: new FormData(form)
             });
-            document.getElementById('contactForm').querySelectorAll('input,select,textarea').forEach(el => el.value = '');
+            if (!res.ok) throw new Error('Request failed: ' + res.status);
+            form.querySelectorAll('input,select,textarea').forEach(el => { el.value = ''; });
             btn.style.display = 'none';
-            document.getElementById('contactSuccess').style.display = 'block';
-          } catch(err) {
+            ok.hidden = false;
+            ok.focus();
+          } catch (err) {
+            // Typed values are kept so nothing needs to be re-entered.
             btn.disabled = false; btn.textContent = 'Send Message';
-            alert('Something went wrong. Please try again or email us directly.');
+            errBox.textContent = "Sorry, your message didn't send. Your answers are still here, so please try again, or email us at contact@gracedouganconsulting.com or call 415-827-9648.";
+            errBox.hidden = false;
           }
         }
       </script>
@@ -643,14 +685,17 @@
         <h2 class="section-title">Serving businesses<br /><em>across the country.</em></h2>
         <p class="section-intro">Based in Novato, we work with Marin County businesses in person when it helps, and remotely with clients from the Bay Area to the East Coast — no commute required.</p>
       </div>
+      <a class="skip-link" href="#site-footer">Skip past the map</a>
       <div class="locations__map fade-in">
-        <div id="map"></div>
+        <div id="map" role="region" aria-label="Map of the locations we serve. Each pin is labeled with its city and state."></div>
       </div>
     </div>
   </section>
 
+  </main>
+
   <!-- FOOTER -->
-  <footer class="footer">
+  <footer class="footer" id="site-footer" tabindex="-1">
     <div class="container footer__inner">
       <div class="footer__brand">
         <svg width="76" height="76" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto 20px;" aria-hidden="true">
@@ -661,7 +706,7 @@
         <span class="footer__logo">Grace Dougan <em>Consulting</em></span>
         <p>Your business in a box.</p>
       </div>
-      <nav class="footer__nav">
+      <nav class="footer__nav" aria-label="Footer">
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#team">Team</a>

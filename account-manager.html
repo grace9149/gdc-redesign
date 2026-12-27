@@ -7,20 +7,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Senior Accounting Manager — Careers — Grace Dougan Consulting</title>
   <meta name="description" content="Grace Dougan Consulting is hiring a Senior Accounting Manager to oversee bookkeepers, manage grant and fund accounting for nonprofit clients, and own accrual-based financial reporting." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/montserrat-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/fonts.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --ink: #111111;
       --muted: #444444;
-      --faint: #888888;
+      --faint: #66665F;
       --line: #E2DDD6;
       --paper: #FAF8F4;
       --gold: #B8975A;
       --gold-light: #D4AF72;
+      --gold-text: #7F6230;
+      --line-field: #8A8A82;
     }
 
     html { font-size: 16px; }
@@ -46,17 +47,17 @@
     }
     .nav__right { display: flex; align-items: center; gap: 28px; }
     .nav__home {
-      font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--muted); text-decoration: none;
     }
     .nav__home:hover { color: var(--ink); }
     .nav__apply {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--ink); text-decoration: none;
       border-bottom: 1px solid var(--gold);
       padding-bottom: 2px;
     }
-    .nav__apply:hover { color: var(--gold); }
+    .nav__apply:hover { color: var(--gold-text); }
 
     /* ── LAYOUT ── */
     .page { max-width: 680px; margin: 0 auto; padding: 0 24px; }
@@ -64,13 +65,13 @@
     /* ── INTRO ── */
     .intro { padding: 72px 0 40px; }
     .intro__back {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--faint); text-decoration: none; display: inline-block; margin-bottom: 24px;
     }
     .intro__back:hover { color: var(--ink); }
     .intro__eyebrow {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 18px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold-text); margin-bottom: 18px;
     }
     .intro__title {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -81,12 +82,12 @@
       display: flex; flex-wrap: wrap; gap: 8px 20px;
       font-size: 13px; color: var(--muted);
     }
-    .intro__meta span::before { content: '—'; color: var(--gold); margin-right: 6px; }
+    .intro__meta span::before { content: '—'; color: var(--gold-text); margin-right: 6px; }
 
     /* ── SECTIONS ── */
     .section { padding: 36px 0; border-top: 1px solid var(--line); }
     .section__label {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--faint); margin-bottom: 18px;
     }
     .section p { color: var(--muted); margin-bottom: 14px; }
@@ -99,7 +100,7 @@
     }
     .bullets li:last-child { margin-bottom: 0; }
     .bullets li::before {
-      content: '—'; position: absolute; left: 0; color: var(--gold);
+      content: '—'; position: absolute; left: 0; color: var(--gold-text);
     }
 
     .note {
@@ -121,7 +122,7 @@
       padding: 15px 32px; text-decoration: none;
       transition: background 0.2s;
     }
-    .btn-apply:hover { background: var(--gold); }
+    .btn-apply:hover { background: var(--gold-text); }
 
     /* ── FOOTER ── */
     .footer { border-top: 1px solid var(--line); padding: 28px 24px; }
@@ -140,12 +141,42 @@
       .nav__inner { padding: 0 20px; }
       .page { padding: 0 20px; }
     }
+
+    /* ── ACCESSIBILITY ── */
+    .skip-link {
+      position: fixed; left: 8px; top: -100px; z-index: 1000;
+      padding: 12px 20px; background: #111; color: #fff;
+      font-size: 14px; font-weight: 600;
+    }
+    .skip-link:focus { top: 8px; }
+    .sr-only {
+      position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+      outline: 2px solid #7F6230; outline-offset: 2px;
+    }
+    main:focus { outline: none; }
+    .form-error {
+      margin-top: 16px; padding: 14px 16px; background: #FFF4F2;
+      border: 1px solid #9B2C1F; color: #7A1F14; font-size: 14px; line-height: 1.6;
+    }
+    .form-error[hidden], .form-success[hidden] { display: none; }
+    .req-note { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--faint); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- NAV -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Primary">
     <div class="nav__inner">
       <a href="/" class="nav__logo">Grace Dougan Consulting</a>
       <div class="nav__right">
@@ -155,7 +186,7 @@
     </div>
   </nav>
 
-  <main class="page">
+  <main id="main" class="page" tabindex="-1">
 
     <!-- INTRO -->
     <div class="intro">

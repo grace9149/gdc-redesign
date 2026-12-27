@@ -1,48 +1,74 @@
 /* ============================================
    GDC Redesign — Shared JS
-   Scroll fade-ins, nav scroll state, mobile menu, parallax
+   Scroll fade-ins, nav scroll state, mobile menu, parallax, lazy map
    ============================================ */
 
-// ---- SCROLL FADE-IN ----
-const fadeEls = document.querySelectorAll('.fade-in');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      const siblings = Array.from(entry.target.parentElement.querySelectorAll('.fade-in'));
-      const index = siblings.indexOf(entry.target);
-      setTimeout(() => {
-        entry.target.classList.add('visible');
-      }, index * 80);
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-fadeEls.forEach(el => observer.observe(el));
+// ---- SCROLL FADE-IN ----
+// Content is visible by default (CSS). Only once this script runs do we opt
+// elements into the hidden-then-reveal state, and never under reduced motion.
+const fadeEls = document.querySelectorAll('.fade-in');
+if (fadeEls.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('js-fade');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const siblings = Array.from(entry.target.parentElement.querySelectorAll('.fade-in'));
+        const index = siblings.indexOf(entry.target);
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, index * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => observer.observe(el));
+}
 
 // ---- NAV SCROLL STATE ----
 const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 40);
-}, { passive: true });
+if (nav) {
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+}
 
 // ---- MOBILE MENU ----
 const toggle = document.getElementById('navToggle');
 const links  = document.getElementById('navLinks');
 
 if (toggle && links) {
-  toggle.addEventListener('click', () => {
-    links.classList.toggle('open');
-  });
+  const setMenu = (open, returnFocus) => {
+    links.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (!open && returnFocus) toggle.focus();
+  };
+  toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
   links.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => links.classList.remove('open'));
+    a.addEventListener('click', () => setMenu(false));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && links.classList.contains('open')) setMenu(false, true);
+  });
+}
+
+// ---- TOOLS TICKER PAUSE / PLAY ----
+const tickerBtn = document.getElementById('tickerToggle');
+const ticker = document.querySelector('.tools-ticker');
+if (tickerBtn && ticker) {
+  const label = tickerBtn.querySelector('.tools-ticker__toggle-text');
+  tickerBtn.addEventListener('click', () => {
+    const paused = ticker.classList.toggle('is-paused');
+    tickerBtn.setAttribute('aria-pressed', String(paused));
+    if (label) label.textContent = paused ? 'Play' : 'Pause';
   });
 }
 
 // ---- PARALLAX CARDS ----
 const parallaxCards = document.querySelectorAll('.parallax-card');
 
-if (parallaxCards.length && window.innerWidth > 768) {
+if (parallaxCards.length && window.innerWidth > 768 && !prefersReducedMotion) {
   // Set initial staggered offsets
   parallaxCards.forEach((card, i) => {
     const speed = parseFloat(card.dataset.speed) || 0;
@@ -70,8 +96,23 @@ if (parallaxCards.length && window.innerWidth > 768) {
   }, { passive: true });
 }
 
-// ---- LOCATIONS MAP ----
-if (document.getElementById('map') && typeof L !== 'undefined') {
+// ---- LOCATIONS MAP (Leaflet is self-hosted and loaded only near the viewport) ----
+function loadLeaflet() {
+  return new Promise((resolve, reject) => {
+    if (typeof L !== 'undefined') return resolve();
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/vendor/leaflet/leaflet.css';
+    document.head.appendChild(css);
+    const s = document.createElement('script');
+    s.src = '/vendor/leaflet/leaflet.js';
+    s.onload = resolve;
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+
+function initLocationsMap() {
   const locations = [
     { city: "Greensboro",       state: "NC", lat: 36.0726, lng: -79.7920 },
     { city: "New Windsor",      state: "NY", lat: 41.4751, lng: -74.0096 },
@@ -119,7 +160,7 @@ if (document.getElementById('map') && typeof L !== 'undefined') {
 
   const goldIcon = L.divIcon({
     className: '',
-    html: `<svg width="28" height="36" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+    html: `<svg width="28" height="36" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       <path d="M14 0C6.268 0 0 6.268 0 14c0 9.625 14 22 14 22S28 23.625 28 14C28 6.268 21.732 0 14 0z" fill="#B8975A"/>
       <circle cx="14" cy="14" r="5.5" fill="white"/>
     </svg>`,
@@ -129,11 +170,29 @@ if (document.getElementById('map') && typeof L !== 'undefined') {
   });
 
   locations.forEach((loc) => {
-    L.marker([loc.lat, loc.lng], { icon: goldIcon })
+    const marker = L.marker([loc.lat, loc.lng], { icon: goldIcon })
       .addTo(locMap)
       .bindPopup(`
         <div class="popup-city">${loc.city}</div>
         <div class="popup-state">${loc.state}</div>
-      `);
+      `)
+      .bindTooltip(`${loc.city}, ${loc.state}`, { direction: 'top', offset: [0, -28] });
+    marker.getElement()?.setAttribute('aria-label', `${loc.city}, ${loc.state}`);
   });
+}
+
+const mapEl = document.getElementById('map');
+if (mapEl) {
+  const start = () => loadLeaflet().then(initLocationsMap).catch(() => {
+    // Map is an enhancement; the page works without it.
+    mapEl.setAttribute('hidden', '');
+  });
+  if ('IntersectionObserver' in window) {
+    const mapObserver = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) { mapObserver.disconnect(); start(); }
+    }, { rootMargin: '400px 0px' });
+    mapObserver.observe(mapEl);
+  } else {
+    start();
+  }
 }
